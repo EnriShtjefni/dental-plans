@@ -4,6 +4,7 @@ import { ImagePlus, Loader2, Trash2, Upload } from '@lucide/vue';
 import { ref } from 'vue';
 import { toast } from 'vue-sonner';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { firstError, sendForm, sendJson } from '@/lib/http';
@@ -67,7 +68,20 @@ function onDrop(event: DragEvent): void {
             @dragleave.prevent="dragging = false"
             @drop.prevent="onDrop"
         >
-            <img v-if="url" :src="url" alt="Panoramic X-ray" class="block w-full bg-black object-contain" />
+            <Dialog v-if="url">
+                <DialogTrigger as-child>
+                    <button type="button" title="Open full size" class="block w-full cursor-zoom-in">
+                        <img :src="url" alt="Panoramic X-ray" class="block w-full bg-black object-contain" />
+                    </button>
+                </DialogTrigger>
+                <!-- As large as the window allows, but not larger than the picture itself. -->
+                <DialogContent class="w-max sm:max-w-[calc(100%-2rem)]" :aria-describedby="undefined">
+                    <DialogHeader>
+                        <DialogTitle>Panoramic X-ray</DialogTitle>
+                    </DialogHeader>
+                    <img :src="url" alt="Panoramic X-ray" class="max-h-[calc(100svh-8rem)] rounded bg-black" />
+                </DialogContent>
+            </Dialog>
             <button
                 v-else
                 type="button"

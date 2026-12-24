@@ -520,7 +520,11 @@ function deletePlan(): void {
             </div>
         </div>
 
-        <div class="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <!-- With an X-ray the side column is wider and grows with the screen, so the X-ray is easier to read. -->
+        <div
+            class="grid gap-4"
+            :class="xrayUrl ? '2xl:grid-cols-[minmax(0,1fr)_clamp(26rem,32%,34rem)]' : '2xl:grid-cols-[minmax(0,1fr)_22rem]'"
+        >
             <div class="min-w-0 space-y-4">
                 <!-- Chart -->
                 <section class="rounded-xl border border-sidebar-border/70 bg-card dark:border-sidebar-border">
