@@ -154,6 +154,12 @@ class Clinic extends Model
         return $this->hasMany(TreatmentPlan::class);
     }
 
+    /** @return HasMany<PatientForm, $this> */
+    public function forms(): HasMany
+    {
+        return $this->hasMany(PatientForm::class);
+    }
+
     public function logoUrl(): ?string
     {
         return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : null;

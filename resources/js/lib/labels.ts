@@ -1,6 +1,13 @@
 // English labels for the clinic screens.
 
+import type { FormType } from '@/types/forms';
 import type { Condition, Unit, Visual } from '@/types/plan';
+
+/** The forms patients sign on the tablet. */
+export const FORM_LABELS: Record<FormType, string> = {
+    medical_history: 'Medical history',
+    consent: 'Treatment consent',
+};
 
 export const CATEGORY_LABELS: Record<string, string> = {
     diagnostics: 'Diagnostics',

@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/vue3';
 import { initializeTheme } from '@/composables/useAppearance';
+import { initializeLeaveWarning } from '@/composables/useLeaveWarning';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
@@ -7,12 +8,16 @@ import { initializeFlashToast } from '@/lib/flashToast';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
+// This will ask before "back" loses unsaved answers. Must come before Inertia starts...
+initializeLeaveWarning();
+
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':
             case name.startsWith('share/'):
+            case name.startsWith('tablet/'):
                 // Patient-facing pages have their own layout.
                 return null;
             case name.startsWith('auth/'):

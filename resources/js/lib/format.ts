@@ -27,12 +27,22 @@ export function money(amount: number, currency: string, language = 'en'): string
     }
 }
 
+/** Chrome has no Albanian dates: it would write the month in the browser's own language. */
+const ALBANIAN_MONTHS = [
+    'janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor',
+    'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor',
+];
+
 export function formatDate(value: string | null | undefined, language = 'en'): string {
     if (!value) return '';
 
     const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
 
     if (Number.isNaN(date.getTime())) return value;
+
+    if (language === 'sq') {
+        return `${date.getDate()} ${ALBANIAN_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+    }
 
     return new Intl.DateTimeFormat(localeFor(language), {
         day: 'numeric',

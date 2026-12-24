@@ -59,6 +59,12 @@ class Patient extends Model
         return $this->hasMany(TreatmentPlan::class);
     }
 
+    /** @return HasMany<PatientForm, $this> */
+    public function forms(): HasMany
+    {
+        return $this->hasMany(PatientForm::class);
+    }
+
     /** @return Attribute<string, never> */
     protected function fullName(): Attribute
     {

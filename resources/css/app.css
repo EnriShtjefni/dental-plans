@@ -170,3 +170,33 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Printing a clinic page (e.g. a signed form) leaves out the menu and the top bar. */
+@media print {
+    [data-slot='sidebar'],
+    [data-slot='sidebar-inset'] > header {
+        display: none;
+    }
+
+    [data-slot='sidebar-inset'] {
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* White paper around a signed form, also when the clinic works in dark mode. */
+    html:has([data-slot='signed-form']),
+    html:has([data-slot='signed-form']) body,
+    [data-slot='sidebar-wrapper']:has([data-slot='signed-form']),
+    [data-slot='sidebar-inset']:has([data-slot='signed-form']) {
+        background: white !important;
+    }
+
+    [data-slot='signed-form'] {
+        page: signed-form;
+    }
+}
+
+/* !important: on the dev server the zero margin of the plan's PDF reaches every page. */
+@page signed-form {
+    margin: 12mm !important;
+}

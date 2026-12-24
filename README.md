@@ -29,6 +29,9 @@ Built with Laravel 13, Inertia 3, Vue 3 and Tailwind 4 (from the official Vue st
   - A4: cover, welcome, current situation, diagnosis, one page per visit, price summary, "Your plan in motion" (PLAY image + QR code to the animation), treatments explained, warranty, back cover.
   - Real text, not images.
 - **Appointments (`/appointments`):** staff write down appointments made by phone (name, phone, date, time). Patients get an automatic reminder SMS or WhatsApp message in their language. See "Appointment reminders" below.
+- **Medical forms (`/forms`):** replace the paper forms. The patient reads, fills in and signs the medical history and the consent to treatment on the clinic's tablet, with the dentist's help.
+  - In the patient's language. Name, birth date, phone and the treatments of their plan are already filled in.
+  - A signed form is saved with the patient, with the wording they signed. The clinic can read it in another language, print it or delete it, but not change it.
 - **Animation:** 2D SVG drawn in code, so there are no paid assets.
   - Shows extraction, implant, abutment, crown, bridge, filling, inlay, root canal, post, veneer, sinus lift, bone graft, cleaning, whitening, denture and All-on-4/6.
   - On phones it zooms on the jaw being treated.
@@ -119,6 +122,9 @@ For WhatsApp, businesses can only start a chat with an approved template. In Wha
 | PDF generation | `app/Services/PlanPdf.php` |
 | Reminder timing / text / sending | `app/Services/Reminders/` |
 | Appointments page | `resources/js/pages/appointments/Index.vue` |
+| Medical forms: questions and required answers | `app/Support/FormTemplate.php` |
+| Medical forms: wording | `lang/{en,it,de,fr,sq}/forms.php` |
+| Medical forms: tablet page | `resources/js/pages/tablet/Form.vue` |
 
 ## Checks
 

@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PatientRequest;
 use App\Models\Patient;
+use App\Models\PatientForm;
 use App\Models\TreatmentPlan;
+use App\Services\FormRow;
 use App\Services\PlanRow;
 use App\Support\Dental;
 use Illuminate\Database\Eloquent\Builder;
@@ -59,6 +61,12 @@ class PatientController extends Controller
                 ->latest('updated_at')
                 ->get()
                 ->map(fn (TreatmentPlan $plan): array => PlanRow::make($plan)),
+            'forms' => $patient->forms()
+                ->select(FormRow::COLUMNS)
+                ->latest('signed_at')
+                ->latest('id')
+                ->get()
+                ->map(fn (PatientForm $form): array => FormRow::make($form, $patient->clinic)),
             'languages' => Dental::LANGUAGES,
         ]);
     }

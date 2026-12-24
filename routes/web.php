@@ -3,12 +3,14 @@
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PatientFormController;
 use App\Http\Controllers\PlanXrayController;
 use App\Http\Controllers\ProcedureController;
 use App\Http\Controllers\ReminderPreviewController;
 use App\Http\Controllers\SharedPlanController;
 use App\Http\Controllers\TreatmentPlanController;
 use App\Http\Middleware\EnsureUserHasClinic;
+use App\Support\FormTemplate;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -36,6 +38,13 @@ Route::middleware(['auth', 'verified', EnsureUserHasClinic::class])->group(funct
     Route::get('plans/{plan}/xray', [PlanXrayController::class, 'show'])->name('plans.xray.show');
     Route::post('plans/{plan}/xray', [PlanXrayController::class, 'store'])->name('plans.xray.store');
     Route::delete('plans/{plan}/xray', [PlanXrayController::class, 'destroy'])->name('plans.xray.destroy');
+
+    // Forms the patient fills in and signs on the clinic's tablet.
+    Route::get('forms', [PatientFormController::class, 'index'])->name('forms.index');
+    Route::get('patients/{patient}/forms/{type}', [PatientFormController::class, 'create'])->whereIn('type', FormTemplate::TYPES)->name('forms.create');
+    Route::post('patients/{patient}/forms/{type}', [PatientFormController::class, 'store'])->whereIn('type', FormTemplate::TYPES)->name('forms.store');
+    Route::get('forms/{form}', [PatientFormController::class, 'show'])->name('forms.show');
+    Route::delete('forms/{form}', [PatientFormController::class, 'destroy'])->name('forms.destroy');
 
     Route::get('appointments', [AppointmentController::class, 'index'])->name('appointments.index');
     Route::post('appointments', [AppointmentController::class, 'store'])->name('appointments.store');

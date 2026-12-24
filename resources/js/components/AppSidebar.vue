@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { Building2, CalendarClock, FileText, LayoutGrid, Tags, Users } from '@lucide/vue';
+import { Building2, CalendarClock, ClipboardPen, FileText, LayoutGrid, Tags, Users } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -16,6 +16,7 @@ import {
 import { dashboard } from '@/routes';
 import { index as appointmentsIndex } from '@/routes/appointments';
 import { edit as editClinic } from '@/routes/clinic';
+import { index as formsIndex } from '@/routes/forms';
 import { index as patientsIndex } from '@/routes/patients';
 import { index as plansIndex } from '@/routes/plans';
 import { index as proceduresIndex } from '@/routes/procedures';
@@ -41,6 +42,11 @@ const mainNavItems: NavItem[] = [
         title: 'Patients',
         href: patientsIndex(),
         icon: Users,
+    },
+    {
+        title: 'Medical forms',
+        href: formsIndex(),
+        icon: ClipboardPen,
     },
     {
         title: 'Price list',
