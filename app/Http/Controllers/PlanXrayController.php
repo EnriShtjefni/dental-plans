@@ -26,9 +26,7 @@ class PlanXrayController extends Controller
 
         abort_unless($plan->xray_path && Storage::disk('local')->exists($plan->xray_path), 404);
 
-        return response()->file(Storage::disk('local')->path($plan->xray_path), [
-            'Cache-Control' => 'private, max-age=86400',
-        ]);
+        return response()->file(Storage::disk('local')->path($plan->xray_path));
     }
 
     public function store(Request $request, TreatmentPlan $plan): JsonResponse

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\PlanPdf;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
@@ -198,8 +199,12 @@ class TreatmentPlanTest extends TestCase
         $plan->refresh();
         Storage::disk('local')->assertExists($plan->xray_path);
 
-        $this->actingAs($this->user)->get(route('plans.xray.show', $plan))->assertOk();
-        $this->get(route('share.xray', $plan->share_token))->assertOk();
+        // After logging out, the browser must not be able to show it again.
+        $this->actingAs($this->user)->get(route('plans.xray.show', $plan))->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+
+        // The patient needs no login, so only the patient's own device may keep it.
+        Auth::logout();
+        $this->get(route('share.xray', $plan->share_token))->assertOk()->assertHeader('Cache-Control', 'max-age=86400, private');
     }
 
     public function test_marking_as_sent_changes_the_status(): void
@@ -226,7 +231,11 @@ class TreatmentPlanTest extends TestCase
         $this->actingAs($this->user)
             ->get(route('plans.pdf', $plan))
             ->assertOk()
-            ->assertHeader('Content-Type', 'application/pdf');
+            ->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Cache-Control', 'no-store, private');
+
+        Auth::logout();
+        $this->get(route('share.pdf', $plan->share_token))->assertOk()->assertHeader('Cache-Control', 'private');
     }
 
     public function test_dentists_cannot_open_plans_of_another_clinic(): void

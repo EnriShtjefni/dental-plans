@@ -71,9 +71,33 @@ class AuthenticationTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('logout'));
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('login'));
 
         $this->assertGuest();
+    }
+
+    public function test_pages_can_not_be_shown_again_after_logging_out()
+    {
+        $this->withHeader('Sec-Fetch-Site', 'same-origin')->actingAs(User::factory()->create());
+
+        // While signed in, the browser may only keep pages encrypted.
+        $page = $this->get(route('profile.edit'))->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+        $this->assertTrue($page->inertiaPage()['encryptHistory']);
+        $this->assertArrayNotHasKey('clearHistory', $page->inertiaPage());
+
+        // The login page throws away the key.
+        $this->post(route('logout'));
+        $page = $this->get(route('login'))->assertOk();
+        $this->assertTrue($page->inertiaPage()['clearHistory']);
+        $this->assertArrayNotHasKey('encryptHistory', $page->inertiaPage());
+    }
+
+    public function test_pages_still_open_where_the_browser_can_not_encrypt()
+    {
+        // Without https the browser does not send the Sec-Fetch-Site header.
+        $page = $this->actingAs(User::factory()->create())->get(route('profile.edit'))->assertOk();
+
+        $this->assertArrayNotHasKey('encryptHistory', $page->inertiaPage());
     }
 
     public function test_users_are_rate_limited()

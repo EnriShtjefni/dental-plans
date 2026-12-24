@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, router } from '@inertiajs/vue3';
+import { onBeforeUnmount } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -24,6 +25,14 @@ defineProps<{
     status?: string;
     canResetPassword: boolean;
 }>();
+
+// "Back" after logging out shows this page, but Inertia leaves the address of the page before.
+// A wrong password would then return to that address, and its message would get lost.
+onBeforeUnmount(
+    router.on('success', ({ detail: { page } }) => {
+        window.history.replaceState(window.history.state, '', page.url);
+    }),
+);
 </script>
 
 <template>

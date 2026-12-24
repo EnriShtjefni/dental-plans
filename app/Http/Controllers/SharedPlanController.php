@@ -60,7 +60,7 @@ class SharedPlanController extends Controller
         return response()->file($pdf->path($plan, $language), [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'inline; filename="'.$pdf->filename($plan, $language).'"',
-        ]);
+        ])->setPrivate();
     }
 
     public function xray(string $token): BinaryFileResponse
@@ -69,9 +69,10 @@ class SharedPlanController extends Controller
 
         abort_unless($plan->xray_path && Storage::disk('local')->exists($plan->xray_path), 404);
 
+        // Laravel sends files as "public" unless told otherwise, whatever the header says.
         return response()->file(Storage::disk('local')->path($plan->xray_path), [
-            'Cache-Control' => 'private, max-age=86400',
-        ]);
+            'Cache-Control' => 'max-age=86400',
+        ])->setPrivate();
     }
 
     public function accept(Request $request, string $token): RedirectResponse
